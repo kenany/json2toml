@@ -28,8 +28,8 @@ importers:
         specifier: 1.4.6
         version: 1.4.6(semantic-release@25.0.9(supports-color@7.2.0)(typescript@6.0.3))
       '@kenan/biome-config':
-        specifier: 1.7.0
-        version: 1.7.0(@biomejs/biome@2.6.11)
+        specifier: 1.8.0
+        version: 1.8.0(@biomejs/biome@2.6.11)
       '@tsconfig/node22':
         specifier: 22.0.6
         version: 22.0.6
@@ -260,10 +260,10 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kenan/biome-config@1.7.0':
-    resolution: {integrity: sha512-1+S4Kd0TJfzxG62FuHOi9Ho3/GAD+eCgimsaPnDbcySrAgMRj1Bn129W+iO9NbFZqv1I9pWTxtWOZI78c2Ww0g==}
+  '@kenan/biome-config@1.8.0':
+    resolution: {integrity: sha512-OzqqEaHSWZgPZ+K637xQ1y6dJ3/Q/xql+IDe3zG0JfPgfXAwZHTOOPioRaQNIV3L4h9EDMbueHYHgXkzEtSlMw==}
     peerDependencies:
-      '@biomejs/biome': ^2.6.10
+      '@biomejs/biome': ^2.6.11
 
   '@ljharb/now@1.0.1':
     resolution: {integrity: sha512-yRQ3B8l2v4vTLQ2l+4kBu6EsXaX7czuLB7fvUz0vkHHziHje75R2t/0Mm/vIo31tlZVCEvCoXHkNKW+ugv3uSA==}
@@ -2518,7 +2518,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kenan/biome-config@1.7.0(@biomejs/biome@2.6.11)':
+  '@kenan/biome-config@1.8.0(@biomejs/biome@2.6.11)':
     dependencies:
       '@biomejs/biome': 2.6.11
 
