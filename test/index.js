@@ -82,6 +82,20 @@ test('nested array of tables', (t) => {
   t.equal(json2toml(hash), toml);
 });
 
+test('array of tables alongside other tables and values', (t) => {
+  t.plan(3);
+
+  t.equal(json2toml({ list: [{ a: 1 }], x: 1 }), 'x = 1\n[[list]]\na = 1\n');
+  t.equal(
+    json2toml({ table: { list: [{ a: 1 }], x: 1 } }),
+    '[table]\nx = 1\n[[table.list]]\na = 1\n'
+  );
+  t.equal(
+    json2toml({ list: [{ table: { a: 1 } }, { table: { a: 2 } }] }),
+    '[[list]]\n[list.table]\na = 1\n[[list]]\n[list.table]\na = 2\n'
+  );
+});
+
 test('nested array of tables with new line', (t) => {
   t.plan(2);
 

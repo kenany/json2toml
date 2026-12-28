@@ -1,0 +1,17 @@
+{
+  "topLevel": [
+    {
+      "objectLevel": ["a", "b"],
+      "arrayOfObjs": []
+    },
+    {
+      "arrayOfObjs": [
+        {
+          "obj_a": "obj_a_val",
+          "obj_b": "obj_b_val"
+        }
+      ],
+      "objectLevel": ["c"]
+    }
+  ]
+}
