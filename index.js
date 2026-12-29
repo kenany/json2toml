@@ -21,31 +21,11 @@ function format(obj) {
 }
 
 /**
- * @param {readonly [string, unknown][]} simplePairs
- * @returns {boolean}
+ * @param {unknown} value
+ * @returns {value is object[]}
  */
-function isArrayOfTables(simplePairs) {
-  return simplePairs.some((array) => {
-    const value = array[1];
-    return Array.isArray(value) && isPlainObject(value[0]);
-  });
-}
-
-/**
- * @param {readonly unknown[]} obj
- * @returns {boolean}
- */
-function isObjectArrayOfTables(obj) {
-  return Array.isArray(obj) && obj.length === 2 && isPlainObject(obj[1][0]);
-}
-
-/**
- * @param {readonly unknown[][]} simplePairs
- * @returns {boolean}
- */
-function isLastObjectArrayOfTables(simplePairs) {
-  const array = simplePairs.at(-1);
-  return array !== undefined && isObjectArrayOfTables(array);
+function isArrayOfTables(value) {
+  return Array.isArray(value) && isPlainObject(value[0]);
 }
 
 /**
@@ -57,6 +37,15 @@ function escapeKey(key) {
 }
 
 /**
+ * @param {string} prefix
+ * @param {string} key
+ * @returns {string}
+ */
+function joinKeys(prefix, key) {
+  return isEmpty(prefix) ? escapeKey(key) : `${prefix}.${escapeKey(key)}`;
+}
+
+/**
  * @param {object} hash
  * @param {Options} options
  * @returns {string}
@@ -65,11 +54,16 @@ module.exports = (hash, options = {}) => {
   /**
    * @param {object} hash
    * @param {string} prefix
+   * @param {boolean} [isArrayElement] Whether `hash` belongs to an array of
+   *   tables, in which case its header was already written.
    * @returns {void}
    */
-  function visit(hash, prefix) {
+  function visit(hash, prefix, isArrayElement = false) {
     /** @type {[string, object][]} */
     const nestedPairs = [];
+
+    /** @type {[string, object[]][]} */
+    const tableArrayPairs = [];
 
     /** @type {[string, unknown][]} */
     const simplePairs = [];
@@ -98,58 +92,38 @@ module.exports = (hash, options = {}) => {
         );
       }
 
-      (isPlainObject(value) ? nestedPairs : simplePairs).push([key, value]);
-    }
-
-    if (
-      !(isEmpty(prefix) || isEmpty(simplePairs) || isArrayOfTables(simplePairs))
-    ) {
-      toml += `[${prefix}]\n`;
-    }
-
-    for (const array of simplePairs) {
-      const key = array[0];
-      const value = array[1];
-
-      if (isObjectArrayOfTables(array)) {
-        if (simplePairs.indexOf(array) > 0 && options.newlineAfterSection) {
-          const lastObj = simplePairs[simplePairs.indexOf(array) - 1];
-          if (!isObjectArrayOfTables(lastObj)) {
-            toml += '\n';
-          }
-        }
-
-        // @ts-expect-error Asserted to be an array at this point.
-        for (const obj of value) {
-          if (isEmpty(prefix)) {
-            toml += `[[${key}]]\n`;
-          } else {
-            toml += `[[${prefix}.${key}]]\n`;
-          }
-          visit(obj, '');
-        }
+      if (isPlainObject(value)) {
+        nestedPairs.push([key, value]);
+      } else if (isArrayOfTables(value)) {
+        tableArrayPairs.push([key, value]);
       } else {
-        toml += `${indentStr}${escapeKey(key)} = ${format(value)}\n`;
+        simplePairs.push([key, value]);
       }
     }
 
-    if (
-      !(isEmpty(simplePairs) || isLastObjectArrayOfTables(simplePairs)) &&
-      options.newlineAfterSection
-    ) {
+    if (!(isEmpty(prefix) || isEmpty(simplePairs) || isArrayElement)) {
+      toml += `[${prefix}]\n`;
+    }
+
+    for (const [key, value] of simplePairs) {
+      toml += `${indentStr}${escapeKey(key)} = ${format(value)}\n`;
+    }
+
+    if (!isEmpty(simplePairs) && options.newlineAfterSection) {
       toml += '\n';
     }
 
-    for (const array of nestedPairs) {
-      const key = array[0];
-      const value = array[1];
+    for (const [key, tables] of tableArrayPairs) {
+      const path = joinKeys(prefix, key);
 
-      visit(
-        value,
-        isEmpty(prefix)
-          ? escapeKey(key.toString())
-          : `${prefix}.${escapeKey(key.toString())}`
-      );
+      for (const table of tables) {
+        toml += `[[${path}]]\n`;
+        visit(table, path, true);
+      }
+    }
+
+    for (const [key, value] of nestedPairs) {
+      visit(value, joinKeys(prefix, key));
     }
   }
 

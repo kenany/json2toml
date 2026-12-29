@@ -67,7 +67,8 @@ c = "c"
 });
 
 test('key > space', (t) => {
-  t.plan(1);
+  t.plan(2);
 
   t.equal(json2toml({ 'a b': 1 }), '"a b" = 1\n');
+  t.equal(json2toml({ 'a b': [{ c: 1 }] }), '[["a b"]]\nc = 1\n');
 });

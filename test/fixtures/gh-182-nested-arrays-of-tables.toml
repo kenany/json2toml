@@ -1,0 +1,8 @@
+[[topLevel]]
+objectLevel = ["a","b"]
+arrayOfObjs = []
+[[topLevel]]
+objectLevel = ["c"]
+[[topLevel.arrayOfObjs]]
+obj_a = "obj_a_val"
+obj_b = "obj_b_val"
