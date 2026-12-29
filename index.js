@@ -3,7 +3,6 @@
 const isDate = require('lodash.isdate');
 const isEmpty = require('lodash.isempty');
 const isPlainObject = require('lodash.isplainobject');
-const strftime = require('strftime');
 
 /**
  * @typedef {object} Options
@@ -17,7 +16,10 @@ const strftime = require('strftime');
  * @returns {string}
  */
 function format(obj) {
-  return isDate(obj) ? strftime('%FT%TZ', obj) : JSON.stringify(obj);
+  // `Z` means UTC, so the date has to be written in UTC as well.
+  return isDate(obj)
+    ? obj.toISOString().replace(/\.\d+Z$/, 'Z')
+    : JSON.stringify(obj);
 }
 
 /**
@@ -53,7 +55,13 @@ function isLastObjectArrayOfTables(simplePairs) {
  * @returns {string}
  */
 function escapeKey(key) {
-  return /^[a-zA-Z0-9-_]*$/.test(key) ? key : `"${key}"`;
+  if (/^[a-zA-Z0-9-_]+$/.test(key)) {
+    return key;
+  }
+
+  // JSON strings are valid TOML basic strings, except that TOML also requires
+  // DEL to be escaped.
+  return JSON.stringify(key).replaceAll('\u007f', '\\u007f');
 }
 
 /**

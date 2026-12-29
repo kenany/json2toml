@@ -27,7 +27,7 @@ test('types', (t) => {
     ],
     [
       {
-        datetime: new Date(1986, 7, 28, 15, 15),
+        datetime: new Date(Date.UTC(1986, 7, 28, 15, 15)),
       },
       'datetime = 1986-08-28T15:15:00Z\n',
     ],
@@ -37,6 +37,35 @@ test('types', (t) => {
 
   for (const value of TESTS) {
     t.equal(json2toml(value[0]), value[1]);
+  }
+});
+
+test('dates are written in UTC', (t) => {
+  const { TZ } = process.env;
+  t.teardown(() => {
+    if (TZ === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = TZ;
+    }
+  });
+
+  // The last two are around the start of daylight saving time in Chicago.
+  const DATES = [
+    '2024-01-01T00:00:00Z',
+    '2024-07-01T12:34:56Z',
+    '2024-03-10T02:30:00Z',
+    '2024-03-10T08:30:00Z',
+  ];
+  const ZONES = ['UTC', 'Asia/Shanghai', 'America/Chicago'];
+
+  t.plan(DATES.length * ZONES.length);
+
+  for (const zone of ZONES) {
+    process.env.TZ = zone;
+    for (const date of DATES) {
+      t.equal(json2toml({ date: new Date(date) }), `date = ${date}\n`, zone);
+    }
   }
 });
 

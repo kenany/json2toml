@@ -17,9 +17,6 @@ importers:
       lodash.isplainobject:
         specifier: ^4.0.6
         version: 4.0.6
-      strftime:
-        specifier: ^0.10.3
-        version: 0.10.3
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.12
@@ -45,9 +42,6 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      '@types/strftime':
-        specifier: 0.9.8
-        version: 0.9.8
       '@types/tape':
         specifier: 5.8.1
         version: 5.8.1
@@ -406,9 +400,6 @@ packages:
 
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
-
-  '@types/strftime@0.9.8':
-    resolution: {integrity: sha512-QIvDlGAKyF3YJbT3QZnfC+RIvV5noyDbi+ZJ5rkaSRqxCGrYJefgXm3leZAjtoQOutZe1hCXbAg+p89/Vj4HlQ==}
 
   '@types/tape@5.8.1':
     resolution: {integrity: sha512-vRjK+E1c+I4WRDSXcYfgepPjz2Knh+gulU3359LrR9H2KM8AyiMbNmX7W5aMlw7JFoXMpVOhq3bEIm78qakGbQ==}
@@ -1967,10 +1958,6 @@ packages:
   stream-combiner2@1.1.1:
     resolution: {integrity: sha512-3PnJbYgS56AeWgtKF5jtJRT6uFJe56Z0Hc5Ngg/6sI6rIt8iiMBTa9cvdyFfpMQjaVHr8dusbNeFGIIonxOvKw==}
 
-  strftime@0.10.3:
-    resolution: {integrity: sha512-DZrDUeIF73eKJ4/GgGuv8UHWcUQPYDYfDeQFj3jrx+JZl6GQE656MbHIpvbo4mEG9a5DgS8GRCc5DxJXD2udDQ==}
-    engines: {node: '>=0.2.0'}
-
   string-width@4.2.3:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
@@ -2717,8 +2704,6 @@ snapshots:
       undici-types: 8.9.0
 
   '@types/normalize-package-data@2.4.4': {}
-
-  '@types/strftime@0.9.8': {}
 
   '@types/tape@5.8.1':
     dependencies:
@@ -4409,8 +4394,6 @@ snapshots:
     dependencies:
       duplexer2: 0.1.4
       readable-stream: 2.3.8
-
-  strftime@0.10.3: {}
 
   string-width@4.2.3:
     dependencies:

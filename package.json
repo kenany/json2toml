@@ -40,8 +40,7 @@
   "dependencies": {
     "lodash.isdate": "^4.0.1",
     "lodash.isempty": "^4.4.0",
-    "lodash.isplainobject": "^4.0.6",
-    "strftime": "^0.10.3"
+    "lodash.isplainobject": "^4.0.6"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
@@ -52,7 +51,6 @@
     "@types/lodash.isempty": "4.4.9",
     "@types/lodash.isplainobject": "4.0.9",
     "@types/node": "26.6.11",
-    "@types/strftime": "0.9.8",
     "@types/tape": "5.8.1",
     "conventional-changelog-conventionalcommits": "9.3.1",
     "nyc": "18.0.0",

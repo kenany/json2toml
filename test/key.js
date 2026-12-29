@@ -38,13 +38,13 @@ M = "latin letter M"
 });
 
 test('key > escapes', (t) => {
-  t.plan(6);
+  t.plan(9);
 
-  t.equal(json2toml({ '\n': 'newline' }), '"\n" = "newline"\n');
-  t.equal(json2toml({ '"': 'just a quote' }), '""" = "just a quote"\n');
+  t.equal(json2toml({ '\n': 'newline' }), '"\\n" = "newline"\n');
+  t.equal(json2toml({ '"': 'just a quote' }), '"\\"" = "just a quote"\n');
   t.equal(
     json2toml({ '"quoted"': { quote: true } }),
-    `[""quoted""]
+    `["\\"quoted\\""]
 quote = true
 `
   );
@@ -56,13 +56,22 @@ c = "c"
   );
   t.equal(
     json2toml({ 'backsp\u0008\u0008': { c: 'c' } }),
-    `["backsp\b\b"]
+    `["backsp\\b\\b"]
 c = "c"
 `
   );
   t.equal(
     json2toml({ À: 'latin capital letter A with grave' }),
     '"À" = "latin capital letter A with grave"\n'
+  );
+  t.equal(json2toml({ 'C:\\new': 'path' }), '"C:\\\\new" = "path"\n');
+  t.equal(json2toml({ '\u007f': 'delete' }), '"\\u007f" = "delete"\n');
+  t.equal(
+    json2toml({ '': 'empty', table: { '': { c: 'c' } } }),
+    `"" = "empty"
+[table.""]
+c = "c"
+`
   );
 });
 
