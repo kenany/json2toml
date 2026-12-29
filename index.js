@@ -55,7 +55,13 @@ function isLastObjectArrayOfTables(simplePairs) {
  * @returns {string}
  */
 function escapeKey(key) {
-  return /^[a-zA-Z0-9-_]*$/.test(key) ? key : `"${key}"`;
+  if (/^[a-zA-Z0-9-_]+$/.test(key)) {
+    return key;
+  }
+
+  // JSON strings are valid TOML basic strings, except that TOML also requires
+  // DEL to be escaped.
+  return JSON.stringify(key).replaceAll('\u007f', '\\u007f');
 }
 
 /**
